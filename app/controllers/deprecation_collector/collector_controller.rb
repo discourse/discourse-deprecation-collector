@@ -16,10 +16,12 @@ module ::DeprecationCollector
       ).performed!
 
       begin
-        reported_data = JSON.parse(params.require("data"))
+        reported_data = JSON.parse(params.expect(:data))
       rescue JSON::ParserError
         raise Discourse::InvalidParameters.new("Cannot parse JSON")
       end
+
+      raise Discourse::InvalidParameters.new("Expected a JSON object") if !reported_data.is_a?(Hash)
 
       if reported_data.count > 20
         raise Discourse::InvalidParameters.new("Too many deprecations reported")
