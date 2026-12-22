@@ -39,7 +39,7 @@ export default class DeprecationCollector extends Service {
 
   willDestroy() {
     unregisterUniversalDeprecationHandler(this.track);
-    window.removeEventListener(
+    document.removeEventListener(
       "visibilitychange",
       this.handleVisibilityChanged
     );
