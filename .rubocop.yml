@@ -3,3 +3,13 @@ inherit_gem:
 
 Style/GlobalVars:
   AllowedVariables: [$prometheus_client]
+
+Discourse/RequestSpecStructure:
+  Enabled: true
+
+Discourse/UseSafeHttpClient:
+  inherit_mode:
+    merge:
+      - Exclude
+  Exclude:
+    - "scripts/update_ember_deprecations.rb"
